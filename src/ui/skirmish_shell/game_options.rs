@@ -33,6 +33,8 @@ pub const PATHFINDING_LABEL: &str = "VERA:Pathfinding";
 pub const PATHFINDING_HELP: &str = "VERA:PathfindingHelp";
 pub const SKIRMISH_CHEATS_LABEL: &str = "VERA:SkirmishCheats";
 pub const SKIRMISH_CHEATS_HELP: &str = "VERA:SkirmishCheatsHelp";
+pub const CONTROL_AI_UNITS_LABEL: &str = "VERA:ControlAiUnits";
+pub const CONTROL_AI_UNITS_HELP: &str = "VERA:ControlAiUnitsHelp";
 /// `docs/en/superweapon-limit.md`.
 pub const SUPERWEAPON_LIMIT_LABEL: &str = "VERA:SuperweaponLimit";
 pub const SUPERWEAPON_LIMIT_HELP: &str = "VERA:SuperweaponLimitHelp";
@@ -151,6 +153,7 @@ impl MatchRules {
                 Some(&mut self.session.no_harvester_auto_attack)
             }
             GameOptionsControl::ExtraUpgradeCrates => Some(&mut self.session.extra_upgrade_crates),
+            GameOptionsControl::ControlAiUnits => Some(&mut self.session.control_ai_units),
             GameOptionsControl::TerrainDeformation => Some(&mut self.terrain_deformation),
             GameOptionsControl::FixOriginalBugs => Some(&mut self.fix_original_bugs),
             GameOptionsControl::SkirmishCheats => Some(&mut self.skirmish_cheats),
@@ -206,6 +209,8 @@ pub enum GameOptionsControl {
     TerrainDeformation,
     SkirmishCheats,
     ExtraUpgradeCrates,
+    /// VERA's Control AI Units.
+    ControlAiUnits,
     /// The button that opens VERA's Superweapons page.
     Superweapons,
     FixOriginalBugs,
@@ -214,7 +219,7 @@ pub enum GameOptionsControl {
 }
 
 /// Every control in paint order: the sliders, the checkboxes, then OK.
-const CONTROLS: [GameOptionsControl; 15] = [
+const CONTROLS: [GameOptionsControl; 16] = [
     GameOptionsControl::Slider(GameOptionsSlider::SuperweaponLimit),
     GameOptionsControl::Slider(GameOptionsSlider::TechLevel),
     GameOptionsControl::Slider(GameOptionsSlider::UpgradeCrateLimit),
@@ -228,6 +233,7 @@ const CONTROLS: [GameOptionsControl; 15] = [
     GameOptionsControl::ExtraUpgradeCrates,
     GameOptionsControl::FixOriginalBugs,
     GameOptionsControl::Pathfinding,
+    GameOptionsControl::ControlAiUnits,
     GameOptionsControl::Superweapons,
     GameOptionsControl::Ok,
 ];
@@ -260,6 +266,7 @@ impl GameOptionsControl {
             Self::FixOriginalBugs => 16,
             Self::Superweapons => 17,
             Self::Pathfinding => 18,
+            Self::ControlAiUnits => 19,
         }
     }
 
@@ -273,7 +280,7 @@ impl GameOptionsControl {
     }
 
     /// The checkboxes, in the order the box lays them out.
-    pub const CHECKBOXES: [Self; 10] = [
+    pub const CHECKBOXES: [Self; 11] = [
         Self::Bases,
         Self::FogOfWar,
         Self::MultiEngineer,
@@ -284,6 +291,7 @@ impl GameOptionsControl {
         Self::ExtraUpgradeCrates,
         Self::FixOriginalBugs,
         Self::Pathfinding,
+        Self::ControlAiUnits,
     ];
 
     /// The text beside it; OK draws its own.
@@ -300,6 +308,7 @@ impl GameOptionsControl {
             Self::TerrainDeformation => TERRAIN_DEFORMATION_LABEL,
             Self::SkirmishCheats => SKIRMISH_CHEATS_LABEL,
             Self::ExtraUpgradeCrates => EXTRA_UPGRADE_CRATES_LABEL,
+            Self::ControlAiUnits => CONTROL_AI_UNITS_LABEL,
             Self::Superweapons => crate::ui::skirmish_shell::superweapons::TITLE_LABEL,
             Self::FixOriginalBugs => FIX_ORIGINAL_BUGS_LABEL,
             Self::Pathfinding => PATHFINDING_LABEL,
@@ -322,6 +331,7 @@ impl GameOptionsControl {
             Self::TerrainDeformation => TERRAIN_DEFORMATION_HELP,
             Self::SkirmishCheats => SKIRMISH_CHEATS_HELP,
             Self::ExtraUpgradeCrates => EXTRA_UPGRADE_CRATES_HELP,
+            Self::ControlAiUnits => CONTROL_AI_UNITS_HELP,
             Self::Superweapons => crate::ui::skirmish_shell::superweapons::HELP,
             Self::FixOriginalBugs => FIX_ORIGINAL_BUGS_HELP,
             Self::Pathfinding => PATHFINDING_HELP,
@@ -674,6 +684,7 @@ impl GameOptionsLayout {
                 right(3),
                 right(4),
                 left(4),
+                popup(24, 236, 226, 17),
             ],
             ok: popup(276, 292, 124, 24),
             superweapons: popup(24, 292, 160, 24),

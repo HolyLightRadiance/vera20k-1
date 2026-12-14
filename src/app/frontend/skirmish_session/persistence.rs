@@ -198,6 +198,10 @@ impl MultiplayerSetupSnapshot {
                         "ExtraUpgradeCrates",
                         yes_no(session.extra_upgrade_crates).to_string(),
                     ),
+                    (
+                        "ControlAiUnits",
+                        yes_no(session.control_ai_units).to_string(),
+                    ),
                 ]
                 .map(|(key, value)| (key.to_string(), value)),
             );
@@ -266,6 +270,7 @@ pub fn read_setup_snapshot(
         );
         session.extra_upgrade_crates =
             section.read_bool("ExtraUpgradeCrates", session.extra_upgrade_crates);
+        session.control_ai_units = section.read_bool("ControlAiUnits", session.control_ai_units);
     }
     Ok(snapshot)
 }

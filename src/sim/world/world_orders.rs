@@ -105,7 +105,14 @@ impl<'a> ControlProjection<'a> {
     }
 
     pub fn native_current_player(&self, owner: InternedId) -> bool {
-        self.native_player_on(owner, self.native_player_pointer())
+        if self.native_player_on(owner, self.native_player_pointer()) {
+            return true;
+        }
+        // VERA's Control AI Units: AI opponents are commandable.
+        self.session.control_ai_units()
+            && self.houses.get(&owner).is_some_and(|house| {
+                !house.is_human() && !house.player_control() && !house.multiplay_passive()
+            })
     }
 
     pub(super) const fn source(&self) -> Option<(i8, InternedId)> {
@@ -2330,6 +2337,14 @@ fn techno_controllable_for(
         return false;
     };
     if actor.category() == EntityCategory::Structure {
+        // VERA's Control AI Units: AI buildings (incl. defences) too.
+        if session.control_ai_units()
+            && houses.get(&actor.owner()).is_some_and(|house| {
+                !house.is_human() && !house.player_control() && !house.multiplay_passive()
+            })
+        {
+            return true;
+        }
         // Steam gamemd: Building44F5C0, complete original control
         // vectors in procedural_drawing_oracle/factory_destination.py --control.
         // Buildings are outside the current Ares ground-victim producer;

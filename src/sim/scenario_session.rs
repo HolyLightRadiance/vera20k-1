@@ -1233,6 +1233,11 @@ impl ScenarioSession {
         self.rule_policy.uses_room_options() && self.game_options.no_harvester_auto_attack
     }
 
+    /// VERA's Control AI Units match rule.
+    pub const fn control_ai_units(&self) -> bool {
+        self.rule_policy.uses_room_options() && self.game_options.control_ai_units
+    }
+
     /// Whether No Harvester Auto-Attack keeps automatic target picks (the
     /// threat scan, the Hunter Seeker's pick, a team script's hijack search)
     /// off an object of `category` and `ty`. VERA's own set, wider than the

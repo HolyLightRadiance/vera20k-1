@@ -102,6 +102,9 @@ pub struct GameOptions {
     /// [`ScenarioSession::upgrade_crate_limit`](crate::sim::scenario_session::ScenarioSession::upgrade_crate_limit).
     #[serde(default)]
     pub upgrade_crate_limit: u16,
+    /// VERA's Control AI Units: the local player may command AI-owned objects.
+    #[serde(default)]
+    pub control_ai_units: bool,
     /// VERA's Extra Upgrade Crates, an option gamemd never had: Range, Rate
     /// of Fire, HP and Healing upgrade crates take the crate slots retail
     /// weights 0 (Explosion, Napalm, Gas, Tiberium), at Firepower's weight.
@@ -168,6 +171,7 @@ impl Default for GameOptions {
             no_harvester_auto_attack: false,
             upgrade_crate_limit: 0,
             extra_upgrade_crates: false,
+            control_ai_units: false,
             ally_change_allowed: true,
             bans: RoomBans::default(),
             starting_credits: 10000,

@@ -1620,6 +1620,7 @@ fn settings_materially_changed(old: &SkirmishLaunchSession, new: &SkirmishLaunch
         || a.no_harvester_auto_attack != b.no_harvester_auto_attack
         || a.upgrade_crate_limit != b.upgrade_crate_limit
         || a.extra_upgrade_crates != b.extra_upgrade_crates
+        || a.control_ai_units != b.control_ai_units
         || a.host_rules != b.host_rules
         || old.humans.len() != new.humans.len()
         || old
